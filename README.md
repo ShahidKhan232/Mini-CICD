@@ -50,7 +50,7 @@ Python 3.12+, Flask, Git, Ruff, pytest, JSON, SHA-256, HTML/CSS/JavaScript.
 ## Project structure
 
 ```text
-mini-cicd-platform/
+Mini_CICD/
 ├── README.md
 ├── AI_LOG.md
 ├── requirements.txt
