@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run history · Mini CI/CD</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">MINI<span>CI/CD</span></a><nav><a href="/">Overview</a><a class="active" href="/history">Run history</a></nav><span class="system-state"><i></i> Local control plane</span></header>
+  <main class="page">
+    <section class="page-title"><p class="eyebrow">EXECUTION ARCHIVE</p><h1>Run history</h1><p class="muted">Every execution report is stored separately on this machine.</p></section>
+    <section class="panel">
+      {% if runs %}
+      <div class="table-wrap"><table><thead><tr><th>Run ID</th><th>Repository</th><th>Branch / commit</th><th>Commit SHA</th><th>Status</th><th>Triggered</th><th>Duration</th><th></th></tr></thead><tbody>
+      {% for run in runs %}
+      <tr><td class="mono">{{ run.run_id }}</td><td class="repo-cell">{{ run.repository_url }}</td><td>{{ run.requested_revision }}</td><td class="mono">{{ (run.commit_sha or '—')[:12] }}</td><td><span class="status {{ run.status }}">{{ run.status }}</span></td><td>{{ run.trigger_time or '—' }}</td><td>{{ run.duration_seconds if run.duration_seconds is not none else '—' }}{% if run.duration_seconds is not none %}s{% endif %}</td><td><a href="/runs/{{ run.run_id }}">Open →</a></td></tr>
+      {% endfor %}
+      </tbody></table></div>
+      {% else %}<div class="empty-state"><span class="empty-icon">⌁</span><p>No runs recorded.</p><a class="button secondary" href="/">Start a pipeline</a></div>{% endif %}
+    </section>
+  </main>
+  <footer>Mini CI/CD Platform <span>·</span> Run history</footer>
+</body>
+</html>

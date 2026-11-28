@@ -1,0 +1,7 @@
+--- stdout ---
+From https://github.com/CircleCI-Public/sample-python-cfd
+ * branch            main       -> FETCH_HEAD
+ * [new branch]      main       -> origin/main
+
+--- stderr ---
+

@@ -1,0 +1,119 @@
+{
+  "run_id": "run-20261128-133810-cfbcae82",
+  "status": "failed",
+  "repository_url": "https://github.com/pamelafox/simple-flask-api-container",
+  "requested_revision": "main",
+  "commit_sha": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+  "commit_author": "Pamela Fox",
+  "commit_message": "Merge pull request #29 from pamelafox/dependabot/pip/flask-3.1.2\n\nBump flask from 3.1.1 to 3.1.2",
+  "actual_revision": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+  "trigger_time": "2026-11-28T13:38:10.720592+00:00",
+  "start_time": "2026-11-28T13:38:10.720592+00:00",
+  "end_time": "2026-11-28T13:38:24.227459+00:00",
+  "duration_seconds": 13.507,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.10",
+    "git_version": "git version 2.56.1.windows.1",
+    "docker_version": null
+  },
+  "stages": [
+    {
+      "ok": true,
+      "status": "success",
+      "exit_code": 0,
+      "stdout": "From https://github.com/pamelafox/simple-flask-api-container\n * branch            main       -> FETCH_HEAD\n * [new branch]      main       -> origin/main\n",
+      "commit_sha": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+      "commit_author": "Pamela Fox",
+      "commit_message": "Merge pull request #29 from pamelafox/dependabot/pip/flask-3.1.2\n\nBump flask from 3.1.1 to 3.1.2",
+      "actual_revision": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+      "name": "checkout",
+      "start_time": "2026-11-28T13:38:10.954643+00:00",
+      "end_time": "2026-11-28T13:38:24.008288+00:00",
+      "duration_seconds": 13.054
+    },
+    {
+      "status": "success",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "warning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `src\\pyproject.toml`:\n  - 'select' -> 'lint.select'\n",
+      "name": "lint",
+      "start_time": "2026-11-28T13:38:24.008330+00:00",
+      "end_time": "2026-11-28T13:38:24.190689+00:00",
+      "duration_seconds": 0.182
+    },
+    {
+      "status": "failed",
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": "Docker CLI is required to run untrusted repository tests in a container. No host execution fallback is enabled.",
+      "tests_detected": 1,
+      "name": "test",
+      "start_time": "2026-11-28T13:38:24.190715+00:00",
+      "end_time": "2026-11-28T13:38:24.227409+00:00",
+      "duration_seconds": 0.037
+    },
+    {
+      "name": "build",
+      "status": "skipped",
+      "start_time": "2026-11-28T13:38:24.227442+00:00",
+      "end_time": "2026-11-28T13:38:24.227442+00:00",
+      "duration_seconds": 0,
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Tests failed."
+    },
+    {
+      "name": "package",
+      "status": "skipped",
+      "start_time": "2026-11-28T13:38:24.227448+00:00",
+      "end_time": "2026-11-28T13:38:24.227448+00:00",
+      "duration_seconds": 0,
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Tests failed."
+    },
+    {
+      "name": "publish",
+      "status": "skipped",
+      "start_time": "2026-11-28T13:38:24.227454+00:00",
+      "end_time": "2026-11-28T13:38:24.227454+00:00",
+      "duration_seconds": 0,
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Tests failed."
+    },
+    {
+      "name": "report",
+      "status": "success",
+      "start_time": "2026-11-28T13:38:24.227471+00:00",
+      "end_time": "2026-11-28T13:38:24.227475+00:00",
+      "duration_seconds": 0.0,
+      "exit_code": 0,
+      "stdout": "JSON report generated.",
+      "stderr": ""
+    }
+  ],
+  "errors": [
+    "Tests failed; build, package, and publish were skipped."
+  ],
+  "skipped_stages": [
+    "build",
+    "package",
+    "publish"
+  ],
+  "lint_summary": {
+    "status": "success",
+    "exit_code": 0,
+    "issues": "All checks passed!\nwarning: The top-level linter settings are deprecated in favour of their counterparts in the `lint` section. Please update the following options in `src\\pyproject.toml`:\n  - 'select' -> 'lint.select'\n"
+  },
+  "test_summary": {
+    "status": "failed",
+    "exit_code": 127,
+    "output": "Docker CLI is required to run untrusted repository tests in a container. No host execution fallback is enabled.",
+    "tests_detected": 1
+  },
+  "build": null,
+  "publish": null,
+  "artifact": null
+}

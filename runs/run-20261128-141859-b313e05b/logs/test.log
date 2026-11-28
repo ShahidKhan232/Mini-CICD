@@ -1,0 +1,4 @@
+--- stdout ---
+
+--- stderr ---
+Docker CLI is required to run untrusted repository tests in a container. No host execution fallback is enabled.

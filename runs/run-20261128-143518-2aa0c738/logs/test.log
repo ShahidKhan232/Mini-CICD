@@ -1,0 +1,53 @@
+--- stdout ---
+
+=================================== ERRORS ====================================
+________ ERROR collecting openapi_server/test/test_cart_controller.py _________
+ImportError while importing test module 'C:\Users\zycus\Downloads\Mini_CICD\mini-cicd-platform\workspace\run-20261128-143518-2aa0c738\openapi_server\test\test_cart_controller.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\zycus\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+openapi_server\test\__init__.py:4: in <module>
+    import connexion
+E   ModuleNotFoundError: No module named 'connexion'
+____________ ERROR collecting openapi_server/test/test_database.py ____________
+ImportError while importing test module 'C:\Users\zycus\Downloads\Mini_CICD\mini-cicd-platform\workspace\run-20261128-143518-2aa0c738\openapi_server\test\test_database.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\zycus\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+openapi_server\test\__init__.py:4: in <module>
+    import connexion
+E   ModuleNotFoundError: No module named 'connexion'
+________ ERROR collecting openapi_server/test/test_image_controller.py ________
+ImportError while importing test module 'C:\Users\zycus\Downloads\Mini_CICD\mini-cicd-platform\workspace\run-20261128-143518-2aa0c738\openapi_server\test\test_image_controller.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\zycus\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+openapi_server\test\__init__.py:4: in <module>
+    import connexion
+E   ModuleNotFoundError: No module named 'connexion'
+________ ERROR collecting openapi_server/test/test_menu_controller.py _________
+ImportError while importing test module 'C:\Users\zycus\Downloads\Mini_CICD\mini-cicd-platform\workspace\run-20261128-143518-2aa0c738\openapi_server\test\test_menu_controller.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\zycus\AppData\Local\Programs\Python\Python314\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+openapi_server\test\__init__.py:4: in <module>
+    import connexion
+E   ModuleNotFoundError: No module named 'connexion'
+=========================== short test summary info ===========================
+ERROR openapi_server/test/test_cart_controller.py
+ERROR openapi_server/test/test_database.py
+ERROR openapi_server/test/test_image_controller.py
+ERROR openapi_server/test/test_menu_controller.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 4 errors during collection !!!!!!!!!!!!!!!!!!!
+4 errors in 0.19s
+
+--- stderr ---
+

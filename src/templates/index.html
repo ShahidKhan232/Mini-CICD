@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini CI/CD · Control Plane</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">MINI<span>CI/CD</span></a>
+    <nav><a class="active" href="/">Overview</a><a href="/history">Run history</a></nav>
+    <span class="system-state"><i></i> Local control plane</span>
+  </header>
+  <main class="page">
+    <section class="hero">
+      <div><p class="eyebrow">PIPELINE CONTROL PLANE</p><h1>Ship with confidence.</h1>
+      <p class="muted">Run a local pipeline against a public Git repository. Each run gets an isolated workspace and report.</p></div>
+      <div class="hero-mark">CI<span>→</span>CD</div>
+    </section>
+    <section class="stats">
+      <article class="stat-card"><span>Total runs</span><strong>{{ runs|length }}</strong><small>Recorded locally</small></article>
+      <article class="stat-card"><span>Successful</span><strong>{{ runs|selectattr('status', 'equalto', 'success')|list|length }}</strong><small>Completed pipelines</small></article>
+      <article class="stat-card"><span>Failed</span><strong>{{ runs|selectattr('status', 'equalto', 'failed')|list|length }}</strong><small>Require attention</small></article>
+      <article class="stat-card"><span>Image publishing</span><strong class="small-value">{% if docker_free_mode %}Disabled{% else %}localhost:5000{% endif %}</strong><small>{% if docker_free_mode %}Docker-free mode{% else %}Docker Registry v2{% endif %}</small></article>
+    </section>
+    <section class="grid">
+      <article class="panel run-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NEW EXECUTION</p><h2>Run a pipeline</h2></div><span class="tag">LOCAL</span></div>
+        <form id="pipeline-form">
+          <label for="repository-url">Public Git repository URL</label>
+          <input id="repository-url" name="repository_url" type="url" placeholder="https://github.com/owner/repository" required>
+          <label for="revision">Branch, tag, or commit</label>
+          <input id="revision" name="revision" value="main" maxlength="200" required>
+          <p class="form-help">Only public HTTPS Git URLs are accepted.</p>
+          {% if docker_free_mode %}
+          <label class="trust-confirmation"><input id="trust-repository" type="checkbox" required> I trust this repository and allow its tests to run directly on this computer.</label>
+          <p class="form-help warning-help">Repository tests execute arbitrary code with your Windows user permissions. Do not select this for an untrusted repository.</p>
+          {% endif %}
+          <button type="submit" class="button primary" id="run-button">Start pipeline <span>→</span></button>
+          <p id="form-message" class="message" aria-live="polite"></p>
+        </form>
+      </article>
+      <article class="panel flow-panel">
+        <div class="panel-heading"><div><p class="eyebrow">EXECUTION FLOW</p><h2>Seven-stage pipeline</h2></div></div>
+        <ol class="pipeline-flow">
+          {% for stage in ['Checkout', 'Lint', 'Test', 'Build', 'Package', 'Publish', 'Report'] %}
+          <li><span class="flow-node">{{ "%02d"|format(loop.index) }}</span><span>{{ stage }}</span></li>
+          {% endfor %}
+        </ol>
+        <p class="notice"><strong>Policy:</strong> lint failures are non-blocking; test failures stop image build, packaging, and publishing.</p>
+      </article>
+    </section>
+    {% set artifact_run = namespace(value=None) %}
+    {% for run in runs %}
+      {% if run.artifact and artifact_run.value is none %}{% set artifact_run.value = run %}{% endif %}
+    {% endfor %}
+    {% if artifact_run.value %}
+    <section class="panel latest-artifact">
+      <div><p class="eyebrow">LATEST SOURCE ARTIFACT</p><h2>{{ artifact_run.value.artifact.filename }}</h2><p class="muted">{{ artifact_run.value.artifact.size_bytes }} bytes · SHA-256 {{ artifact_run.value.artifact.sha256 }}</p></div>
+      <div class="artifact-actions"><a class="button secondary" href="/runs/{{ artifact_run.value.run_id }}">View run</a><a class="button primary" href="/api/runs/{{ artifact_run.value.run_id }}/artifact">Download ↓</a></div>
+    </section>
+    {% endif %}
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Recent runs</h2></div><a class="text-link" href="/history">View history →</a></div>
+      {% if runs %}
+      <div class="table-wrap"><table><thead><tr><th>Run</th><th>Repository</th><th>Revision</th><th>Status</th><th>Duration</th><th></th></tr></thead><tbody>
+      {% for run in runs[:8] %}
+      <tr><td class="mono">{{ run.run_id }}</td><td class="repo-cell">{{ run.repository_url }}</td><td>{{ run.requested_revision }}</td><td><span class="status {{ run.status }}">{{ run.status }}</span></td><td>{{ run.duration_seconds if run.duration_seconds is not none else '—' }}{% if run.duration_seconds is not none %}s{% endif %}</td><td><a href="/runs/{{ run.run_id }}">Details →</a></td></tr>
+      {% endfor %}
+      </tbody></table></div>
+      {% else %}<div class="empty-state"><span class="empty-icon">⌁</span><p>No pipeline runs yet.</p><small>Submit a repository above to create the first report.</small></div>{% endif %}
+    </section>
+  </main>
+  <footer>Mini CI/CD Platform <span>·</span> Runs locally on your machine</footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "run_id": "run-20261128-133721-6f4789ad",
+  "status": "failed",
+  "repository_url": "https://github.com/pamelafox/simple-flask-api-container",
+  "requested_revision": "main",
+  "commit_sha": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+  "commit_author": "Pamela Fox",
+  "commit_message": "Merge pull request #29 from pamelafox/dependabot/pip/flask-3.1.2\n\nBump flask from 3.1.1 to 3.1.2",
+  "actual_revision": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+  "trigger_time": "2026-11-28T13:37:21.332224+00:00",
+  "start_time": "2026-11-28T13:37:21.332224+00:00",
+  "end_time": "2026-11-28T13:37:34.702789+00:00",
+  "duration_seconds": 13.371,
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.10",
+    "git_version": "git version 2.56.1.windows.1",
+    "docker_version": null
+  },
+  "stages": [
+    {
+      "ok": true,
+      "status": "success",
+      "exit_code": 0,
+      "stdout": "From https://github.com/pamelafox/simple-flask-api-container\n * branch            main       -> FETCH_HEAD\n * [new branch]      main       -> origin/main\n",
+      "commit_sha": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+      "commit_author": "Pamela Fox",
+      "commit_message": "Merge pull request #29 from pamelafox/dependabot/pip/flask-3.1.2\n\nBump flask from 3.1.1 to 3.1.2",
+      "actual_revision": "aaa81eaf827371d68f09051ffbc4d243d6844590",
+      "name": "checkout",
+      "start_time": "2026-11-28T13:37:21.571867+00:00",
+      "end_time": "2026-11-28T13:37:34.667108+00:00",
+      "duration_seconds": 13.095
+    },
+    {
+      "status": "skipped",
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Ruff is not installed in the platform environment.",
+      "name": "lint",
+      "start_time": "2026-11-28T13:37:34.667137+00:00",
+      "end_time": "2026-11-28T13:37:34.671924+00:00",
+      "duration_seconds": 0.005
+    },
+    {
+      "status": "failed",
+      "exit_code": 127,
+      "stdout": "",
+      "stderr": "Docker CLI is required to run untrusted repository tests in a container. No host execution fallback is enabled.",
+      "tests_detected": 1,
+      "name": "test",
+      "start_time": "2026-11-28T13:37:34.671946+00:00",
+      "end_time": "2026-11-28T13:37:34.702750+00:00",
+      "duration_seconds": 0.031
+    },
+    {
+      "name": "build",
+      "status": "skipped",
+      "start_time": "2026-11-28T13:37:34.702778+00:00",
+      "end_time": "2026-11-28T13:37:34.702778+00:00",
+      "duration_seconds": 0,
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Tests failed."
+    },
+    {
+      "name": "package",
+      "status": "skipped",
+      "start_time": "2026-11-28T13:37:34.702782+00:00",
+      "end_time": "2026-11-28T13:37:34.702782+00:00",
+      "duration_seconds": 0,
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Tests failed."
+    },
+    {
+      "name": "publish",
+      "status": "skipped",
+      "start_time": "2026-11-28T13:37:34.702785+00:00",
+      "end_time": "2026-11-28T13:37:34.702785+00:00",
+      "duration_seconds": 0,
+      "exit_code": null,
+      "stdout": "",
+      "stderr": "Tests failed."
+    },
+    {
+      "name": "report",
+      "status": "success",
+      "start_time": "2026-11-28T13:37:34.702797+00:00",
+      "end_time": "2026-11-28T13:37:34.702798+00:00",
+      "duration_seconds": 0.0,
+      "exit_code": 0,
+      "stdout": "JSON report generated.",
+      "stderr": ""
+    }
+  ],
+  "errors": [
+    "Tests failed; build, package, and publish were skipped."
+  ],
+  "skipped_stages": [
+    "lint",
+    "build",
+    "package",
+    "publish"
+  ],
+  "lint_summary": {
+    "status": "skipped",
+    "exit_code": null,
+    "issues": "Ruff is not installed in the platform environment."
+  },
+  "test_summary": {
+    "status": "failed",
+    "exit_code": 127,
+    "output": "Docker CLI is required to run untrusted repository tests in a container. No host execution fallback is enabled.",
+    "tests_detected": 1
+  },
+  "build": null,
+  "publish": null,
+  "artifact": null
+}

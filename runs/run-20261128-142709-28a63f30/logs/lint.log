@@ -1,0 +1,2413 @@
+--- stdout ---
+I001 [*] Import block is un-sorted or un-formatted
+ --> configure.py:1:1
+  |
+1 | from openapi_server.__main__ import models, app
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Organize imports
+  |
+  - from openapi_server.__main__ import models, app
+1 + from openapi_server.__main__ import app, models
+2 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\__main__.py:2:1
+   |
+ 1 |   #!/usr/bin/env python3
+ 2 | / import os
+ 3 | |
+ 4 | | import connexion
+ 5 | |
+ 6 | | from openapi_server import encoder
+ 7 | | from flask_cors import CORS
+ 8 | | from openapi_server.database import models
+ 9 | | from openapi_server.database import db_seed
+   | |___________________________________________^
+10 |
+11 |   app = connexion.App(__name__, specification_dir="./openapi/")
+   |
+help: Organize imports
+  |
+4 | import connexion
+5 + from flask_cors import CORS
+6 |
+7 | from openapi_server import encoder
+  - from flask_cors import CORS
+  - from openapi_server.database import models
+  - from openapi_server.database import db_seed
+8 + from openapi_server.database import db_seed, models
+9 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\controllers\cart_controller.py:1:1
+   |
+ 1 | / import connexion
+ 2 | | import six
+ 3 | | from sqlalchemy import exc
+ 4 | | from sqlalchemy.sql.functions import mode
+ 5 | |
+ 6 | | from openapi_server.models.error import Error  # noqa: E501
+ 7 | | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+ 8 | | from openapi_server import util
+ 9 | |
+10 | | from openapi_server.database import models
+11 | | from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+   | |__________________________________________________________^
+help: Organize imports
+   |
+3  | from sqlalchemy import exc
+4  + from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+5  | from sqlalchemy.sql.functions import mode
+6  |
+   - from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+7  | from openapi_server import util
+   -
+8  | from openapi_server.database import models
+   - from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+9  + from openapi_server.models.error import Error  # noqa: E501
+10 + from openapi_server.models.menu_item import MenuItem  # noqa: E501
+11 |
+   |
+
+F401 [*] `six` imported but unused
+ --> openapi_server\controllers\cart_controller.py:2:8
+  |
+1 | import connexion
+2 | import six
+  |        ^^^
+3 | from sqlalchemy import exc
+4 | from sqlalchemy.sql.functions import mode
+  |
+help: Remove unused import: `six`
+  |
+1 | import connexion
+  - import six
+2 | from sqlalchemy import exc
+  |
+
+F401 [*] `sqlalchemy.exc` imported but unused
+ --> openapi_server\controllers\cart_controller.py:3:24
+  |
+1 | import connexion
+2 | import six
+3 | from sqlalchemy import exc
+  |                        ^^^
+4 | from sqlalchemy.sql.functions import mode
+  |
+help: Remove unused import: `sqlalchemy.exc`
+  |
+2 | import six
+  - from sqlalchemy import exc
+3 | from sqlalchemy.sql.functions import mode
+  |
+
+F401 [*] `sqlalchemy.sql.functions.mode` imported but unused
+ --> openapi_server\controllers\cart_controller.py:4:38
+  |
+2 | import six
+3 | from sqlalchemy import exc
+4 | from sqlalchemy.sql.functions import mode
+  |                                      ^^^^
+5 |
+6 | from openapi_server.models.error import Error  # noqa: E501
+  |
+help: Remove unused import: `sqlalchemy.sql.functions.mode`
+  |
+3 | from sqlalchemy import exc
+  - from sqlalchemy.sql.functions import mode
+4 |
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+ --> openapi_server\controllers\cart_controller.py:6:48
+  |
+4 | from sqlalchemy.sql.functions import mode
+5 |
+6 | from openapi_server.models.error import Error  # noqa: E501
+  |                                                ^^^^^^^^^^^^
+7 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+8 | from openapi_server import util
+  |
+help: Remove unused `noqa` directive
+  |
+5 |
+  - from openapi_server.models.error import Error  # noqa: E501
+6 + from openapi_server.models.error import Error
+7 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+ --> openapi_server\controllers\cart_controller.py:7:55
+  |
+6 | from openapi_server.models.error import Error  # noqa: E501
+7 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+  |                                                       ^^^^^^^^^^^^
+8 | from openapi_server import util
+  |
+help: Remove unused `noqa` directive
+  |
+6 | from openapi_server.models.error import Error  # noqa: E501
+  - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+7 + from openapi_server.models.menu_item import MenuItem
+8 | from openapi_server import util
+  |
+
+F401 [*] `openapi_server.util` imported but unused
+  --> openapi_server\controllers\cart_controller.py:8:28
+   |
+ 6 | from openapi_server.models.error import Error  # noqa: E501
+ 7 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+ 8 | from openapi_server import util
+   |                            ^^^^
+ 9 |
+10 | from openapi_server.database import models
+   |
+help: Remove unused import: `openapi_server.util`
+  |
+7 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+  - from openapi_server import util
+8 |
+  |
+
+F401 [*] `sqlalchemy.exc.IntegrityError` imported but unused
+  --> openapi_server\controllers\cart_controller.py:11:45
+   |
+10 | from openapi_server.database import models
+11 | from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+   |                                             ^^^^^^^^^^^^^^
+help: Remove unused import: `sqlalchemy.exc.IntegrityError`
+   |
+10 | from openapi_server.database import models
+   - from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+11 + from sqlalchemy.exc import SQLAlchemyError
+12 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\cart_controller.py:14:23
+   |
+14 | def add_cart_item():  # noqa: E501
+   |                       ^^^^^^^^^^^^
+15 |     """Add a menu item a cart
+   |
+help: Remove unused `noqa` directive
+   |
+13 |
+   - def add_cart_item():  # noqa: E501
+14 + def add_cart_item():
+15 |     """Add a menu item a cart
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\cart_controller.py:25:71
+   |
+23 |     """
+24 |     if connexion.request.is_json:
+25 |         menu_item = MenuItem.from_dict(connexion.request.get_json())  # noqa: E501
+   |                                                                       ^^^^^^^^^^^^
+26 |         try:
+27 |             models.Cart.add_item(connexion.request.remote_addr, menu_item)
+   |
+help: Remove unused `noqa` directive
+   |
+24 |     if connexion.request.is_json:
+   -         menu_item = MenuItem.from_dict(connexion.request.get_json())  # noqa: E501
+25 +         menu_item = MenuItem.from_dict(connexion.request.get_json())
+26 |         try:
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\cart_controller.py:34:33
+   |
+34 | def delete_cart_item(item_id):  # noqa: E501
+   |                                 ^^^^^^^^^^^^
+35 |     """Remove item from cart
+   |
+help: Remove unused `noqa` directive
+   |
+33 |
+   - def delete_cart_item(item_id):  # noqa: E501
+34 + def delete_cart_item(item_id):
+35 |     """Remove item from cart
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\cart_controller.py:52:29
+   |
+52 | def list_cart(limit=None):  # noqa: E501
+   |                             ^^^^^^^^^^^^
+53 |     """List all cart items
+   |
+help: Remove unused `noqa` directive
+   |
+51 |
+   - def list_cart(limit=None):  # noqa: E501
+52 + def list_cart(limit=None):
+53 |     """List all cart items
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\controllers\image_controller.py:1:1
+  |
+1 | / import connexion
+2 | |
+3 | | from openapi_server.models.error import Error  # noqa: E501
+4 | | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+5 | | from openapi_server.database import models
+6 | | from sqlalchemy.exc import SQLAlchemyError
+  | |__________________________________________^
+help: Organize imports
+  |
+1 | import connexion
+2 + from sqlalchemy.exc import SQLAlchemyError
+3 |
+4 + from openapi_server.database import models
+5 | from openapi_server.models.error import Error  # noqa: E501
+6 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+  - from openapi_server.database import models
+  - from sqlalchemy.exc import SQLAlchemyError
+7 |
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+ --> openapi_server\controllers\image_controller.py:3:48
+  |
+1 | import connexion
+2 |
+3 | from openapi_server.models.error import Error  # noqa: E501
+  |                                                ^^^^^^^^^^^^
+4 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+5 | from openapi_server.database import models
+  |
+help: Remove unused `noqa` directive
+  |
+2 |
+  - from openapi_server.models.error import Error  # noqa: E501
+3 + from openapi_server.models.error import Error
+4 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+ --> openapi_server\controllers\image_controller.py:4:73
+  |
+3 | from openapi_server.models.error import Error  # noqa: E501
+4 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+  |                                                                         ^^^^^^^^^^^^
+5 | from openapi_server.database import models
+6 | from sqlalchemy.exc import SQLAlchemyError
+  |
+help: Remove unused `noqa` directive
+  |
+3 | from openapi_server.models.error import Error  # noqa: E501
+  - from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+4 + from openapi_server.models.inline_response200 import InlineResponse200
+5 | from openapi_server.database import models
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\image_controller.py:9:19
+   |
+ 9 | def add_image():  # noqa: E501
+   |                   ^^^^^^^^^^^^
+10 |     """Add an image to the restaraunt
+   |
+help: Remove unused `noqa` directive
+   |
+8  |
+   - def add_image():  # noqa: E501
+9  + def add_image():
+10 |     """Add an image to the restaraunt
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\image_controller.py:30:30
+   |
+30 | def delete_image(image_id):  # noqa: E501
+   |                              ^^^^^^^^^^^^
+31 |     """Remove image
+   |
+help: Remove unused `noqa` directive
+   |
+29 |
+   - def delete_image(image_id):  # noqa: E501
+30 + def delete_image(image_id):
+31 |     """Remove image
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\image_controller.py:47:27
+   |
+47 | def get_image(image_id):  # noqa: E501
+   |                           ^^^^^^^^^^^^
+48 |     """Get image
+   |
+help: Remove unused `noqa` directive
+   |
+46 |
+   - def get_image(image_id):  # noqa: E501
+47 + def get_image(image_id):
+48 |     """Get image
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\controllers\menu_controller.py:1:1
+  |
+1 | / import connexion
+2 | |
+3 | | from openapi_server.models.error import Error  # noqa: E501
+4 | | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+5 | | from openapi_server.database import models
+6 | | from sqlalchemy.exc import SQLAlchemyError
+  | |__________________________________________^
+help: Organize imports
+  |
+1 | import connexion
+2 + from sqlalchemy.exc import SQLAlchemyError
+3 |
+4 + from openapi_server.database import models
+5 | from openapi_server.models.error import Error  # noqa: E501
+6 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+  - from openapi_server.database import models
+  - from sqlalchemy.exc import SQLAlchemyError
+7 |
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+ --> openapi_server\controllers\menu_controller.py:3:48
+  |
+1 | import connexion
+2 |
+3 | from openapi_server.models.error import Error  # noqa: E501
+  |                                                ^^^^^^^^^^^^
+4 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+5 | from openapi_server.database import models
+  |
+help: Remove unused `noqa` directive
+  |
+2 |
+  - from openapi_server.models.error import Error  # noqa: E501
+3 + from openapi_server.models.error import Error
+4 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+ --> openapi_server\controllers\menu_controller.py:4:55
+  |
+3 | from openapi_server.models.error import Error  # noqa: E501
+4 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+  |                                                       ^^^^^^^^^^^^
+5 | from openapi_server.database import models
+6 | from sqlalchemy.exc import SQLAlchemyError
+  |
+help: Remove unused `noqa` directive
+  |
+3 | from openapi_server.models.error import Error  # noqa: E501
+  - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+4 + from openapi_server.models.menu_item import MenuItem
+5 | from openapi_server.database import models
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\menu_controller.py:9:23
+   |
+ 9 | def add_menu_item():  # noqa: E501
+   |                       ^^^^^^^^^^^^
+10 |     """Create a menu item
+   |
+help: Remove unused `noqa` directive
+   |
+8  |
+   - def add_menu_item():  # noqa: E501
+9  + def add_menu_item():
+10 |     """Create a menu item
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\menu_controller.py:21:75
+   |
+19 |     if connexion.request.is_json:
+20 |         try:
+21 |             menu_item = MenuItem.from_dict(connexion.request.get_json())  # noqa: E501
+   |                                                                           ^^^^^^^^^^^^
+22 |             return models.MenuItem.add(menu_item).serialize()
+23 |         except (SQLAlchemyError, TypeError):
+   |
+help: Remove unused `noqa` directive
+   |
+20 |         try:
+   -             menu_item = MenuItem.from_dict(connexion.request.get_json())  # noqa: E501
+21 +             menu_item = MenuItem.from_dict(connexion.request.get_json())
+22 |             return models.MenuItem.add(menu_item).serialize()
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\menu_controller.py:30:29
+   |
+30 | def list_menu(limit=None):  # noqa: E501
+   |                             ^^^^^^^^^^^^
+31 |     """List all menu items
+   |
+help: Remove unused `noqa` directive
+   |
+29 |
+   - def list_menu(limit=None):  # noqa: E501
+30 + def list_menu(limit=None):
+31 |     """List all menu items
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\controllers\menu_controller.py:45:37
+   |
+45 | def show_menu_item_by_id(item_id):  # noqa: E501
+   |                                     ^^^^^^^^^^^^
+46 |     """Info for a specific menu item
+   |
+help: Remove unused `noqa` directive
+   |
+44 |
+   - def show_menu_item_by_id(item_id):  # noqa: E501
+45 + def show_menu_item_by_id(item_id):
+46 |     """Info for a specific menu item
+   |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> openapi_server\controllers\security_controller_.py:1:1
+  |
+1 | from typing import List
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+
+F401 [*] `typing.List` imported but unused
+ --> openapi_server\controllers\security_controller_.py:1:20
+  |
+1 | from typing import List
+  |                    ^^^^
+help: Remove unused import: `typing.List`
+  |
+  - from typing import List
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\database\db_seed.py:5:1
+  |
+3 |   """
+4 |
+5 | / import os
+6 | | from openapi_server.models import MenuItem
+7 | | from openapi_server.database import models
+  | |__________________________________________^
+8 |
+9 |   IMAGES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
+  |
+help: Organize imports
+  |
+5 | import os
+  - from openapi_server.models import MenuItem
+6 +
+7 | from openapi_server.database import models
+8 + from openapi_server.models import MenuItem
+9 |
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\database\db_seed.py:73:47
+   |
+71 | def _prepopulate_menu():
+72 |     for item in menu_start_raw:
+73 |         menu_item = MenuItem.from_dict(item)  # noqa: E501
+   |                                               ^^^^^^^^^^^^
+74 |         models.MenuItem.add(menu_item)
+   |
+help: Remove unused `noqa` directive
+   |
+72 |     for item in menu_start_raw:
+   -         menu_item = MenuItem.from_dict(item)  # noqa: E501
+73 +         menu_item = MenuItem.from_dict(item)
+74 |         models.MenuItem.add(menu_item)
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\database\models.py:1:1
+  |
+1 | / from flask_sqlalchemy import SQLAlchemy
+2 | | from sqlalchemy.exc import DataError
+  | |____________________________________^
+help: Organize imports
+  |
+3 |
+  -
+4 | db = SQLAlchemy()
+  |
+
+UP032 [*] Use f-string instead of `format` call
+  --> openapi_server\database\models.py:38:16
+   |
+37 |     def __repr__(self):
+38 |         return "<id {}>".format(self.id)
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |
+40 |     # something like marshmallow would be a good addition if we were planning to scale this, but
+   |
+help: Convert to f-string
+   |
+37 |     def __repr__(self):
+   -         return "<id {}>".format(self.id)
+38 +         return f"<id {self.id}>"
+39 |
+   |
+
+UP032 [*] Use f-string instead of `format` call
+  --> openapi_server\database\models.py:76:16
+   |
+75 |     def __repr__(self):
+76 |         return "<host {}>".format(self.host)
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+77 |
+78 |     @classmethod
+   |
+help: Convert to f-string
+   |
+75 |     def __repr__(self):
+   -         return "<host {}>".format(self.host)
+76 +         return f"<host {self.host}>"
+77 |
+   |
+
+UP032 [*] Use f-string instead of `format` call
+   --> openapi_server\database\models.py:109:16
+    |
+108 |     def __repr__(self):
+109 |         return "<id {}>".format(self.id)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+110 |
+111 |     @classmethod
+    |
+help: Convert to f-string
+    |
+108 |     def __repr__(self):
+    -         return "<id {}>".format(self.id)
+109 +         return f"<id {self.id}>"
+110 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\encoder.py:1:1
+  |
+1 | / from connexion.apps.flask_app import FlaskJSONEncoder
+2 | | import six
+3 | |
+4 | | from openapi_server.models.base_model_ import Model
+  | |___________________________________________________^
+help: Organize imports
+  |
+1 + import six
+2 | from connexion.apps.flask_app import FlaskJSONEncoder
+  - import six
+3 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\models\base_model_.py:1:1
+  |
+1 | / import pprint
+2 | |
+3 | | import six
+4 | | import typing
+5 | |
+6 | | from openapi_server import util
+  | |_______________________________^
+7 |
+8 |   T = typing.TypeVar("T")
+  |
+help: Organize imports
+  |
+1 | import pprint
+2 + import typing
+3 |
+4 | import six
+  - import typing
+5 |
+  |
+
+UP004 [*] Class `Model` inherits from `object`
+  --> openapi_server\models\base_model_.py:11:13
+   |
+11 | class Model(object):
+   |             ^^^^^^
+12 |     # openapiTypes: The key is attribute name and the
+13 |     # value is attribute type.
+   |
+help: Remove `object` inheritance
+   |
+10 |
+   - class Model(object):
+11 + class Model:
+12 |     # openapiTypes: The key is attribute name and the
+   |
+
+RUF012 Mutable default value for class attribute
+  --> openapi_server\models\base_model_.py:14:21
+   |
+12 |     # openapiTypes: The key is attribute name and the
+13 |     # value is attribute type.
+14 |     openapi_types = {}
+   |                     ^^
+15 |
+16 |     # attributeMap: The key is attribute name and the
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> openapi_server\models\base_model_.py:18:21
+   |
+16 |     # attributeMap: The key is attribute name and the
+17 |     # value is json key in definition.
+18 |     attribute_map = {}
+   |                     ^^
+19 |
+20 |     @classmethod
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+UP006 [*] Use `type` instead of `typing.Type` for type annotation
+  --> openapi_server\models\base_model_.py:21:24
+   |
+20 |     @classmethod
+21 |     def from_dict(cls: typing.Type[T], dikt) -> T:
+   |                        ^^^^^^^^^^^
+22 |         """Returns the dict as a model"""
+23 |         return util.deserialize_model(dikt, cls)
+   |
+help: Replace with `type`
+   |
+20 |     @classmethod
+   -     def from_dict(cls: typing.Type[T], dikt) -> T:
+21 +     def from_dict(cls: type[T], dikt) -> T:
+22 |         """Returns the dict as a model"""
+   |
+
+C417 Unnecessary `map()` usage (rewrite using a list comprehension)
+  --> openapi_server\models\base_model_.py:35:32
+   |
+33 |               value = getattr(self, attr)
+34 |               if isinstance(value, list):
+35 |                   result[attr] = list(
+   |  ________________________________^
+36 | |                     map(lambda x: x.to_dict() if hasattr(x, "to_dict") else x, value)
+37 | |                 )
+   | |_________________^
+38 |               elif hasattr(value, "to_dict"):
+39 |                   result[attr] = value.to_dict()
+   |
+help: Replace `map()` with a list comprehension
+   |
+34 |             if isinstance(value, list):
+   -                 result[attr] = list(
+   -                     map(lambda x: x.to_dict() if hasattr(x, "to_dict") else x, value)
+   -                 )
+35 +                 result[attr] = [x.to_dict() if hasattr(x, "to_dict") else x for x in value]
+36 |             elif hasattr(value, "to_dict"):
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\models\cart.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\models\cart.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | from datetime import date, datetime  # noqa: F401
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | from datetime import date, datetime  # noqa: F401
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\models\cart.py:3:1
+   |
+ 1 |   # coding: utf-8
+ 2 |
+ 3 | / from __future__ import absolute_import
+ 4 | | from datetime import date, datetime  # noqa: F401
+ 5 | |
+ 6 | | from typing import List, Dict  # noqa: F401
+ 7 | |
+ 8 | | from openapi_server.models.base_model_ import Model
+ 9 | | from openapi_server.models.menu_item import MenuItem
+10 | | from openapi_server import util
+11 | |
+12 | | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   | |____________________________________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | from datetime import date, datetime  # noqa: F401
+6  + from typing import Dict, List  # noqa: F401
+7  |
+   - from typing import List, Dict  # noqa: F401
+   -
+8  + from openapi_server import util
+9  | from openapi_server.models.base_model_ import Model
+   - from openapi_server.models.menu_item import MenuItem
+   - from openapi_server import util
+   -
+10 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> openapi_server\models\cart.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> openapi_server\models\cart.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+F811 [*] Redefinition of unused `MenuItem` from line 9
+  --> openapi_server\models\cart.py:12:45
+   |
+ 8 | from openapi_server.models.base_model_ import Model
+ 9 | from openapi_server.models.menu_item import MenuItem
+   |                                             -------- previous definition of `MenuItem` here
+10 | from openapi_server import util
+11 |
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                             ^^^^^^^^ `MenuItem` redefined here
+help: Remove definition: `MenuItem`
+   |
+11 |
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\cart.py:12:55
+   |
+10 | from openapi_server import util
+11 |
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                                       ^^^^^^^^^^^^
+help: Remove unused `noqa` directive
+   |
+11 |
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 + from openapi_server.models.menu_item import MenuItem
+13 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\cart.py:21:43
+   |
+19 |     """
+20 |
+21 |     def __init__(self, menu_items=None):  # noqa: E501
+   |                                           ^^^^^^^^^^^^
+22 |         """Cart - a model defined in OpenAPI
+   |
+help: Remove unused `noqa` directive
+   |
+20 |
+   -     def __init__(self, menu_items=None):  # noqa: E501
+21 +     def __init__(self, menu_items=None):
+22 |         """Cart - a model defined in OpenAPI
+   |
+
+UP006 [*] Use `list` instead of `List` for type annotation
+  --> openapi_server\models\cart.py:27:45
+   |
+25 |         :type menu_items: List[MenuItem]
+26 |         """
+27 |         self.openapi_types = {"menu_items": List[MenuItem]}
+   |                                             ^^^^
+28 |
+29 |         self.attribute_map = {"menu_items": "menuItems"}
+   |
+help: Replace with `list`
+   |
+26 |         """
+   -         self.openapi_types = {"menu_items": List[MenuItem]}
+27 +         self.openapi_types = {"menu_items": list[MenuItem]}
+28 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\cart.py:65:16
+   |
+63 |             raise ValueError(
+64 |                 "Invalid value for `menu_items`, must not be `None`"
+65 |             )  # noqa: E501
+   |                ^^^^^^^^^^^^
+66 |
+67 |         self._menu_items = menu_items
+   |
+help: Remove unused `noqa` directive
+   |
+64 |                 "Invalid value for `menu_items`, must not be `None`"
+   -             )  # noqa: E501
+65 +             )
+66 |
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\models\error.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\models\error.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | from datetime import date, datetime  # noqa: F401
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | from datetime import date, datetime  # noqa: F401
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\models\error.py:3:1
+  |
+1 |   # coding: utf-8
+2 |
+3 | / from __future__ import absolute_import
+4 | | from datetime import date, datetime  # noqa: F401
+5 | |
+6 | | from typing import List, Dict  # noqa: F401
+7 | |
+8 | | from openapi_server.models.base_model_ import Model
+9 | | from openapi_server import util
+  | |_______________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | from datetime import date, datetime  # noqa: F401
+6  + from typing import Dict, List  # noqa: F401
+7  |
+   - from typing import List, Dict  # noqa: F401
+   -
+8  + from openapi_server import util
+9  | from openapi_server.models.base_model_ import Model
+   - from openapi_server import util
+10 |
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> openapi_server\models\error.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> openapi_server\models\error.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\error.py:18:51
+   |
+16 |     """
+17 |
+18 |     def __init__(self, code=None, message=None):  # noqa: E501
+   |                                                   ^^^^^^^^^^^^
+19 |         """Error - a model defined in OpenAPI
+   |
+help: Remove unused `noqa` directive
+   |
+17 |
+   -     def __init__(self, code=None, message=None):  # noqa: E501
+18 +     def __init__(self, code=None, message=None):
+19 |         """Error - a model defined in OpenAPI
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\error.py:65:16
+   |
+63 |             raise ValueError(
+64 |                 "Invalid value for `code`, must not be `None`"
+65 |             )  # noqa: E501
+   |                ^^^^^^^^^^^^
+66 |
+67 |         self._code = code
+   |
+help: Remove unused `noqa` directive
+   |
+64 |                 "Invalid value for `code`, must not be `None`"
+   -             )  # noqa: E501
+65 +             )
+66 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\error.py:90:16
+   |
+88 |             raise ValueError(
+89 |                 "Invalid value for `message`, must not be `None`"
+90 |             )  # noqa: E501
+   |                ^^^^^^^^^^^^
+91 |
+92 |         self._message = message
+   |
+help: Remove unused `noqa` directive
+   |
+89 |                 "Invalid value for `message`, must not be `None`"
+   -             )  # noqa: E501
+90 +             )
+91 |
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\models\inline_object.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\models\inline_object.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | from datetime import date, datetime  # noqa: F401
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | from datetime import date, datetime  # noqa: F401
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\models\inline_object.py:3:1
+  |
+1 |   # coding: utf-8
+2 |
+3 | / from __future__ import absolute_import
+4 | | from datetime import date, datetime  # noqa: F401
+5 | |
+6 | | from typing import List, Dict  # noqa: F401
+7 | |
+8 | | from openapi_server.models.base_model_ import Model
+9 | | from openapi_server import util
+  | |_______________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | from datetime import date, datetime  # noqa: F401
+6  + from typing import Dict, List  # noqa: F401
+7  |
+   - from typing import List, Dict  # noqa: F401
+   -
+8  + from openapi_server import util
+9  | from openapi_server.models.base_model_ import Model
+   - from openapi_server import util
+10 |
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> openapi_server\models\inline_object.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> openapi_server\models\inline_object.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\inline_object.py:18:42
+   |
+16 |     """
+17 |
+18 |     def __init__(self, file_name=None):  # noqa: E501
+   |                                          ^^^^^^^^^^^^
+19 |         """InlineObject - a model defined in OpenAPI
+   |
+help: Remove unused `noqa` directive
+   |
+17 |
+   -     def __init__(self, file_name=None):  # noqa: E501
+18 +     def __init__(self, file_name=None):
+19 |         """InlineObject - a model defined in OpenAPI
+   |
+
+F821 Undefined name `file`
+  --> openapi_server\models\inline_object.py:24:44
+   |
+22 |         :type file_name: file
+23 |         """
+24 |         self.openapi_types = {"file_name": file}  # pylint: disable=undefined-variable
+   |                                            ^^^^
+25 |
+26 |         self.attribute_map = {"file_name": "fileName"}
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\models\inline_response200.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\models\inline_response200.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | from datetime import date, datetime  # noqa: F401
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | from datetime import date, datetime  # noqa: F401
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\models\inline_response200.py:3:1
+  |
+1 |   # coding: utf-8
+2 |
+3 | / from __future__ import absolute_import
+4 | | from datetime import date, datetime  # noqa: F401
+5 | |
+6 | | from typing import List, Dict  # noqa: F401
+7 | |
+8 | | from openapi_server.models.base_model_ import Model
+9 | | from openapi_server import util
+  | |_______________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | from datetime import date, datetime  # noqa: F401
+6  + from typing import Dict, List  # noqa: F401
+7  |
+   - from typing import List, Dict  # noqa: F401
+   -
+8  + from openapi_server import util
+9  | from openapi_server.models.base_model_ import Model
+   - from openapi_server import util
+10 |
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> openapi_server\models\inline_response200.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> openapi_server\models\inline_response200.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\inline_response200.py:18:41
+   |
+16 |     """
+17 |
+18 |     def __init__(self, image_id=None):  # noqa: E501
+   |                                         ^^^^^^^^^^^^
+19 |         """InlineResponse200 - a model defined in OpenAPI
+   |
+help: Remove unused `noqa` directive
+   |
+17 |
+   -     def __init__(self, image_id=None):  # noqa: E501
+18 +     def __init__(self, image_id=None):
+19 |         """InlineResponse200 - a model defined in OpenAPI
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\models\menu_item.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\models\menu_item.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | from datetime import date, datetime  # noqa: F401
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | from datetime import date, datetime  # noqa: F401
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\models\menu_item.py:3:1
+  |
+1 |   # coding: utf-8
+2 |
+3 | / from __future__ import absolute_import
+4 | | from datetime import date, datetime  # noqa: F401
+5 | |
+6 | | from typing import List, Dict  # noqa: F401
+7 | |
+8 | | from openapi_server.models.base_model_ import Model
+9 | | from openapi_server import util
+  | |_______________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | from datetime import date, datetime  # noqa: F401
+6  + from typing import Dict, List  # noqa: F401
+7  |
+   - from typing import List, Dict  # noqa: F401
+   -
+8  + from openapi_server import util
+9  | from openapi_server.models.base_model_ import Model
+   - from openapi_server import util
+10 |
+   |
+
+UP035 `typing.Dict` is deprecated, use `dict` instead
+ --> openapi_server\models\menu_item.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+UP035 `typing.List` is deprecated, use `list` instead
+ --> openapi_server\models\menu_item.py:6:1
+  |
+4 | from datetime import date, datetime  # noqa: F401
+5 |
+6 | from typing import List, Dict  # noqa: F401
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |
+8 | from openapi_server.models.base_model_ import Model
+  |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\menu_item.py:20:9
+   |
+18 |     def __init__(
+19 |         self, id=None, description=None, name=None, price=None, image_id=None
+20 |     ):  # noqa: E501
+   |         ^^^^^^^^^^^^
+21 |         """MenuItem - a model defined in OpenAPI
+   |
+help: Remove unused `noqa` directive
+   |
+19 |         self, id=None, description=None, name=None, price=None, image_id=None
+   -     ):  # noqa: E501
+20 +     ):
+21 |         """MenuItem - a model defined in OpenAPI
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\models\menu_item.py:86:77
+   |
+84 |         """
+85 |         if id is None:
+86 |             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+   |                                                                             ^^^^^^^^^^^^
+87 |
+88 |         self._id = id
+   |
+help: Remove unused `noqa` directive
+   |
+85 |         if id is None:
+   -             raise ValueError("Invalid value for `id`, must not be `None`")  # noqa: E501
+86 +             raise ValueError("Invalid value for `id`, must not be `None`")
+87 |
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+   --> openapi_server\models\menu_item.py:111:16
+    |
+109 |             raise ValueError(
+110 |                 "Invalid value for `description`, must not be `None`"
+111 |             )  # noqa: E501
+    |                ^^^^^^^^^^^^
+112 |
+113 |         self._description = description
+    |
+help: Remove unused `noqa` directive
+    |
+110 |                 "Invalid value for `description`, must not be `None`"
+    -             )  # noqa: E501
+111 +             )
+112 |
+    |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+   --> openapi_server\models\menu_item.py:136:16
+    |
+134 |             raise ValueError(
+135 |                 "Invalid value for `name`, must not be `None`"
+136 |             )  # noqa: E501
+    |                ^^^^^^^^^^^^
+137 |
+138 |         self._name = name
+    |
+help: Remove unused `noqa` directive
+    |
+135 |                 "Invalid value for `name`, must not be `None`"
+    -             )  # noqa: E501
+136 +             )
+137 |
+    |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+   --> openapi_server\models\menu_item.py:161:16
+    |
+159 |             raise ValueError(
+160 |                 "Invalid value for `price`, must not be `None`"
+161 |             )  # noqa: E501
+    |                ^^^^^^^^^^^^
+162 |
+163 |         self._price = price
+    |
+help: Remove unused `noqa` directive
+    |
+160 |                 "Invalid value for `price`, must not be `None`"
+    -             )  # noqa: E501
+161 +             )
+162 |
+    |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+   --> openapi_server\models\menu_item.py:188:16
+    |
+186 |             raise ValueError(
+187 |                 "Invalid value for `image_id`, must not be `None`"
+188 |             )  # noqa: E501
+    |                ^^^^^^^^^^^^
+189 |
+190 |         self._image_id = image_id
+    |
+help: Remove unused `noqa` directive
+    |
+187 |                 "Invalid value for `image_id`, must not be `None`"
+    -             )  # noqa: E501
+188 +             )
+189 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\test\__init__.py:1:1
+   |
+ 1 | / import os
+ 2 | | import logging
+ 3 | |
+ 4 | | import connexion
+ 5 | | import pytest
+ 6 | | from flask_testing import TestCase
+ 7 | | from openapi_server import database
+ 8 | |
+ 9 | | from openapi_server.encoder import JSONEncoder
+10 | |
+11 | | from openapi_server.database import models
+   | |__________________________________________^
+12 |
+13 |   DB_URI = os.getenv("DATABASE_URI", "")
+   |
+help: Organize imports
+   |
+1  + import logging
+2  | import os
+   - import logging
+3  |
+4  | import connexion
+5  | import pytest
+6  | from flask_testing import TestCase
+   - from openapi_server import database
+7  |
+   - from openapi_server.encoder import JSONEncoder
+   -
+8  + from openapi_server import database
+9  | from openapi_server.database import models
+10 + from openapi_server.encoder import JSONEncoder
+11 |
+   |
+
+F401 `openapi_server.database` imported but unused; consider removing, adding to `__all__`, or using a redundant alias
+ --> openapi_server\test\__init__.py:7:28
+  |
+5 | import pytest
+6 | from flask_testing import TestCase
+7 | from openapi_server import database
+  |                            ^^^^^^^^
+8 |
+9 | from openapi_server.encoder import JSONEncoder
+  |
+help: Use an explicit re-export: `database as database`
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\test\test_cart_controller.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\test\test_cart_controller.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | import unittest
+5 | from unittest import mock
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | import unittest
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\test\test_cart_controller.py:3:1
+   |
+ 1 |   # coding: utf-8
+ 2 |
+ 3 | / from __future__ import absolute_import
+ 4 | | import unittest
+ 5 | | from unittest import mock
+ 6 | |
+ 7 | | from flask import json
+ 8 | | from six import BytesIO
+ 9 | |
+10 | | from openapi_server.models.cart import Cart  # noqa: E501
+11 | | from openapi_server.models.error import Error  # noqa: E501
+12 | | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+13 | | from openapi_server.test import BaseTestCase
+14 | | from openapi_server.database import models
+   | |__________________________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | import unittest
+--------------------------------------------------------------------------------
+10 |
+11 + from openapi_server.database import models
+12 | from openapi_server.models.cart import Cart  # noqa: E501
+13 | from openapi_server.models.error import Error  # noqa: E501
+14 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+15 | from openapi_server.test import BaseTestCase
+   - from openapi_server.database import models
+16 |
+   |
+
+F401 [*] `six.BytesIO` imported but unused
+  --> openapi_server\test\test_cart_controller.py:8:17
+   |
+ 7 | from flask import json
+ 8 | from six import BytesIO
+   |                 ^^^^^^^
+ 9 |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+   |
+help: Remove unused import: `six.BytesIO`
+  |
+7 | from flask import json
+  - from six import BytesIO
+8 |
+  |
+
+F401 [*] `openapi_server.models.cart.Cart` imported but unused
+  --> openapi_server\test\test_cart_controller.py:10:40
+   |
+ 8 | from six import BytesIO
+ 9 |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+   |                                        ^^^^
+11 | from openapi_server.models.error import Error  # noqa: E501
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+help: Remove unused import: `openapi_server.models.cart.Cart`
+   |
+9  |
+   - from openapi_server.models.cart import Cart  # noqa: E501
+10 | from openapi_server.models.error import Error  # noqa: E501
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_cart_controller.py:10:46
+   |
+ 8 | from six import BytesIO
+ 9 |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+   |                                              ^^^^^^^^^^^^
+11 | from openapi_server.models.error import Error  # noqa: E501
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+help: Remove unused `noqa` directive
+   |
+9  |
+   - from openapi_server.models.cart import Cart  # noqa: E501
+10 + from openapi_server.models.cart import Cart
+11 | from openapi_server.models.error import Error  # noqa: E501
+   |
+
+F401 [*] `openapi_server.models.error.Error` imported but unused
+  --> openapi_server\test\test_cart_controller.py:11:41
+   |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+11 | from openapi_server.models.error import Error  # noqa: E501
+   |                                         ^^^^^
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+13 | from openapi_server.test import BaseTestCase
+   |
+help: Remove unused import: `openapi_server.models.error.Error`
+   |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+   - from openapi_server.models.error import Error  # noqa: E501
+11 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_cart_controller.py:11:48
+   |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+11 | from openapi_server.models.error import Error  # noqa: E501
+   |                                                ^^^^^^^^^^^^
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+13 | from openapi_server.test import BaseTestCase
+   |
+help: Remove unused `noqa` directive
+   |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+   - from openapi_server.models.error import Error  # noqa: E501
+11 + from openapi_server.models.error import Error
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+F401 [*] `openapi_server.models.menu_item.MenuItem` imported but unused
+  --> openapi_server\test\test_cart_controller.py:12:45
+   |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+11 | from openapi_server.models.error import Error  # noqa: E501
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                             ^^^^^^^^
+13 | from openapi_server.test import BaseTestCase
+14 | from openapi_server.database import models
+   |
+help: Remove unused import: `openapi_server.models.menu_item.MenuItem`
+   |
+11 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 | from openapi_server.test import BaseTestCase
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_cart_controller.py:12:55
+   |
+10 | from openapi_server.models.cart import Cart  # noqa: E501
+11 | from openapi_server.models.error import Error  # noqa: E501
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                                       ^^^^^^^^^^^^
+13 | from openapi_server.test import BaseTestCase
+14 | from openapi_server.database import models
+   |
+help: Remove unused `noqa` directive
+   |
+11 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 + from openapi_server.models.menu_item import MenuItem
+13 | from openapi_server.test import BaseTestCase
+   |
+
+UP032 [*] Use f-string instead of `format` call
+  --> openapi_server\test\test_cart_controller.py:72:13
+   |
+70 |         }
+71 |         response = self.client.open(
+72 |             "/CFD/1.0.0/cart/{item_id}".format(item_id=56),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+73 |             method="DELETE",
+74 |             headers=headers,
+   |
+help: Convert to f-string
+   |
+71 |         response = self.client.open(
+   -             "/CFD/1.0.0/cart/{item_id}".format(item_id=56),
+72 +             f"/CFD/1.0.0/cart/{56}",
+73 |             method="DELETE",
+   |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\test\test_database.py:1:1
+  |
+1 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | import os
+3 | import unittest
+  |
+help: Remove unnecessary `__future__` import
+  |
+  - from __future__ import absolute_import
+1 | import os
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\test\test_database.py:1:1
+   |
+ 1 | / from __future__ import absolute_import
+ 2 | | import os
+ 3 | | import unittest
+ 4 | |
+ 5 | | import pytest
+ 6 | | from flask import json
+ 7 | | import warnings
+ 8 | | from six import BytesIO
+ 9 | | from sqlalchemy import exc
+10 | | from openapi_server import test
+11 | |
+12 | | from openapi_server.models.error import Error  # noqa: E501
+13 | | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+14 | | from openapi_server.test import BaseDBTestCase
+15 | | from openapi_server.database import models, db_seed
+16 | | from sqlalchemy.exc import SQLAlchemyError
+   | |__________________________________________^
+help: Organize imports
+   |
+1  | from __future__ import absolute_import
+2  +
+3  | import os
+4  | import unittest
+5  + import warnings
+6  |
+7  | import pytest
+8  | from flask import json
+   - import warnings
+9  | from six import BytesIO
+10 | from sqlalchemy import exc
+   - from openapi_server import test
+11 + from sqlalchemy.exc import SQLAlchemyError
+12 |
+13 + from openapi_server import test
+14 + from openapi_server.database import db_seed, models
+15 | from openapi_server.models.error import Error  # noqa: E501
+16 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+17 | from openapi_server.test import BaseDBTestCase
+   - from openapi_server.database import models, db_seed
+   - from sqlalchemy.exc import SQLAlchemyError
+18 |
+   |
+
+F401 [*] `os` imported but unused
+ --> openapi_server\test\test_database.py:2:8
+  |
+1 | from __future__ import absolute_import
+2 | import os
+  |        ^^
+3 | import unittest
+  |
+help: Remove unused import: `os`
+  |
+1 | from __future__ import absolute_import
+  - import os
+2 | import unittest
+  |
+
+F401 [*] `flask.json` imported but unused
+ --> openapi_server\test\test_database.py:6:19
+  |
+5 | import pytest
+6 | from flask import json
+  |                   ^^^^
+7 | import warnings
+8 | from six import BytesIO
+  |
+help: Remove unused import: `flask.json`
+  |
+5 | import pytest
+  - from flask import json
+6 | import warnings
+  |
+
+F401 [*] `warnings` imported but unused
+ --> openapi_server\test\test_database.py:7:8
+  |
+5 | import pytest
+6 | from flask import json
+7 | import warnings
+  |        ^^^^^^^^
+8 | from six import BytesIO
+9 | from sqlalchemy import exc
+  |
+help: Remove unused import: `warnings`
+  |
+6 | from flask import json
+  - import warnings
+7 | from six import BytesIO
+  |
+
+F401 [*] `sqlalchemy.exc` imported but unused
+  --> openapi_server\test\test_database.py:9:24
+   |
+ 7 | import warnings
+ 8 | from six import BytesIO
+ 9 | from sqlalchemy import exc
+   |                        ^^^
+10 | from openapi_server import test
+   |
+help: Remove unused import: `sqlalchemy.exc`
+  |
+8 | from six import BytesIO
+  - from sqlalchemy import exc
+9 | from openapi_server import test
+  |
+
+F401 [*] `openapi_server.test` imported but unused
+  --> openapi_server\test\test_database.py:10:28
+   |
+ 8 | from six import BytesIO
+ 9 | from sqlalchemy import exc
+10 | from openapi_server import test
+   |                            ^^^^
+11 |
+12 | from openapi_server.models.error import Error  # noqa: E501
+   |
+help: Remove unused import: `openapi_server.test`
+   |
+9  | from sqlalchemy import exc
+   - from openapi_server import test
+10 |
+   |
+
+F401 [*] `openapi_server.models.error.Error` imported but unused
+  --> openapi_server\test\test_database.py:12:41
+   |
+10 | from openapi_server import test
+11 |
+12 | from openapi_server.models.error import Error  # noqa: E501
+   |                                         ^^^^^
+13 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+14 | from openapi_server.test import BaseDBTestCase
+   |
+help: Remove unused import: `openapi_server.models.error.Error`
+   |
+11 |
+   - from openapi_server.models.error import Error  # noqa: E501
+12 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_database.py:12:48
+   |
+10 | from openapi_server import test
+11 |
+12 | from openapi_server.models.error import Error  # noqa: E501
+   |                                                ^^^^^^^^^^^^
+13 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+14 | from openapi_server.test import BaseDBTestCase
+   |
+help: Remove unused `noqa` directive
+   |
+11 |
+   - from openapi_server.models.error import Error  # noqa: E501
+12 + from openapi_server.models.error import Error
+13 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+F401 [*] `openapi_server.models.menu_item.MenuItem` imported but unused
+  --> openapi_server\test\test_database.py:13:45
+   |
+12 | from openapi_server.models.error import Error  # noqa: E501
+13 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                             ^^^^^^^^
+14 | from openapi_server.test import BaseDBTestCase
+15 | from openapi_server.database import models, db_seed
+   |
+help: Remove unused import: `openapi_server.models.menu_item.MenuItem`
+   |
+12 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+13 | from openapi_server.test import BaseDBTestCase
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_database.py:13:55
+   |
+12 | from openapi_server.models.error import Error  # noqa: E501
+13 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                                       ^^^^^^^^^^^^
+14 | from openapi_server.test import BaseDBTestCase
+15 | from openapi_server.database import models, db_seed
+   |
+help: Remove unused `noqa` directive
+   |
+12 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+13 + from openapi_server.models.menu_item import MenuItem
+14 | from openapi_server.test import BaseDBTestCase
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\test\test_image_controller.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\test\test_image_controller.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | import unittest
+5 | from unittest import mock
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | import unittest
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\test\test_image_controller.py:3:1
+   |
+ 1 |   # coding: utf-8
+ 2 |
+ 3 | / from __future__ import absolute_import
+ 4 | | import unittest
+ 5 | | from unittest import mock
+ 6 | |
+ 7 | | from flask import json
+ 8 | | from six import BytesIO
+ 9 | |
+10 | | from openapi_server.models.error import Error  # noqa: E501
+11 | | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+12 | | from openapi_server.test import BaseTestCase
+13 | | from openapi_server.database import models
+14 | |
+15 | |
+16 | | from openapi_server.controllers import image_controller
+   | |_______________________________________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | import unittest
+--------------------------------------------------------------------------------
+10 |
+11 + from openapi_server.controllers import image_controller
+12 + from openapi_server.database import models
+13 | from openapi_server.models.error import Error  # noqa: E501
+14 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+15 | from openapi_server.test import BaseTestCase
+   - from openapi_server.database import models
+   -
+   -
+   - from openapi_server.controllers import image_controller
+16 |
+   |
+
+F401 [*] `flask.json` imported but unused
+ --> openapi_server\test\test_image_controller.py:7:19
+  |
+5 | from unittest import mock
+6 |
+7 | from flask import json
+  |                   ^^^^
+8 | from six import BytesIO
+  |
+help: Remove unused import: `flask.json`
+  |
+6 |
+  - from flask import json
+7 | from six import BytesIO
+  |
+
+F401 [*] `openapi_server.models.error.Error` imported but unused
+  --> openapi_server\test\test_image_controller.py:10:41
+   |
+ 8 | from six import BytesIO
+ 9 |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   |                                         ^^^^^
+11 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+12 | from openapi_server.test import BaseTestCase
+   |
+help: Remove unused import: `openapi_server.models.error.Error`
+   |
+9  |
+   - from openapi_server.models.error import Error  # noqa: E501
+10 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_image_controller.py:10:48
+   |
+ 8 | from six import BytesIO
+ 9 |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   |                                                ^^^^^^^^^^^^
+11 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+12 | from openapi_server.test import BaseTestCase
+   |
+help: Remove unused `noqa` directive
+   |
+9  |
+   - from openapi_server.models.error import Error  # noqa: E501
+10 + from openapi_server.models.error import Error
+11 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+   |
+
+F401 [*] `openapi_server.models.inline_response200.InlineResponse200` imported but unused
+  --> openapi_server\test\test_image_controller.py:11:54
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+11 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+   |                                                      ^^^^^^^^^^^^^^^^^
+12 | from openapi_server.test import BaseTestCase
+13 | from openapi_server.database import models
+   |
+help: Remove unused import: `openapi_server.models.inline_response200.InlineResponse200`
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+11 | from openapi_server.test import BaseTestCase
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_image_controller.py:11:73
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+11 | from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+   |                                                                         ^^^^^^^^^^^^
+12 | from openapi_server.test import BaseTestCase
+13 | from openapi_server.database import models
+   |
+help: Remove unused `noqa` directive
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.inline_response200 import InlineResponse200  # noqa: E501
+11 + from openapi_server.models.inline_response200 import InlineResponse200
+12 | from openapi_server.test import BaseTestCase
+   |
+
+F401 [*] `openapi_server.controllers.image_controller` imported but unused
+  --> openapi_server\test\test_image_controller.py:16:40
+   |
+16 | from openapi_server.controllers import image_controller
+   |                                        ^^^^^^^^^^^^^^^^
+help: Remove unused import: `openapi_server.controllers.image_controller`
+   |
+15 |
+   - from openapi_server.controllers import image_controller
+16 |
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> openapi_server\test\test_image_controller.py:39:16
+   |
+37 |             "Content-Type": "multipart/form-data",
+38 |         }
+39 |         data = dict(fileName=(self.mock_stream, "file.png"))
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+40 |         response = self.client.open(
+41 |             "/CFD/1.0.0/image",
+   |
+help: Rewrite as a literal
+   |
+38 |         }
+   -         data = dict(fileName=(self.mock_stream, "file.png"))
+39 +         data = {"fileName": (self.mock_stream, "file.png")}
+40 |         response = self.client.open(
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+UP032 [*] Use f-string instead of `format` call
+  --> openapi_server\test\test_image_controller.py:59:13
+   |
+57 |         }
+58 |         response = self.client.open(
+59 |             "/CFD/1.0.0/image/{image_id}".format(image_id=0),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+60 |             method="DELETE",
+61 |             headers=headers,
+   |
+help: Convert to f-string
+   |
+58 |         response = self.client.open(
+   -             "/CFD/1.0.0/image/{image_id}".format(image_id=0),
+59 +             f"/CFD/1.0.0/image/{0}",
+60 |             method="DELETE",
+   |
+
+UP032 [*] Use f-string instead of `format` call
+  --> openapi_server\test\test_image_controller.py:79:13
+   |
+77 |         }
+78 |         response = self.client.open(
+79 |             "/CFD/1.0.0/image/{image_id}".format(image_id=0),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+80 |             method="GET",
+81 |             headers=headers,
+   |
+help: Convert to f-string
+   |
+78 |         response = self.client.open(
+   -             "/CFD/1.0.0/image/{image_id}".format(image_id=0),
+79 +             f"/CFD/1.0.0/image/{0}",
+80 |             method="GET",
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\test\test_menu_controller.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | from __future__ import absolute_import
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP010 [*] Unnecessary `__future__` import `absolute_import` for target Python version
+ --> openapi_server\test\test_menu_controller.py:3:1
+  |
+1 | # coding: utf-8
+2 |
+3 | from __future__ import absolute_import
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | import unittest
+5 | from unittest import mock
+  |
+help: Remove unnecessary `__future__` import
+  |
+2 |
+  - from __future__ import absolute_import
+3 | import unittest
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> openapi_server\test\test_menu_controller.py:3:1
+   |
+ 1 |   # coding: utf-8
+ 2 |
+ 3 | / from __future__ import absolute_import
+ 4 | | import unittest
+ 5 | | from unittest import mock
+ 6 | |
+ 7 | | from flask import json
+ 8 | | from six import BytesIO
+ 9 | |
+10 | | from openapi_server.models.error import Error  # noqa: E501
+11 | | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 | | from openapi_server.test import BaseTestCase
+13 | | from openapi_server.database import models
+   | |__________________________________________^
+help: Organize imports
+   |
+3  | from __future__ import absolute_import
+4  +
+5  | import unittest
+--------------------------------------------------------------------------------
+10 |
+11 + from openapi_server.database import models
+12 | from openapi_server.models.error import Error  # noqa: E501
+13 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+14 | from openapi_server.test import BaseTestCase
+   - from openapi_server.database import models
+15 |
+   |
+
+F401 [*] `six.BytesIO` imported but unused
+  --> openapi_server\test\test_menu_controller.py:8:17
+   |
+ 7 | from flask import json
+ 8 | from six import BytesIO
+   |                 ^^^^^^^
+ 9 |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   |
+help: Remove unused import: `six.BytesIO`
+  |
+7 | from flask import json
+  - from six import BytesIO
+8 |
+  |
+
+F401 [*] `openapi_server.models.error.Error` imported but unused
+  --> openapi_server\test\test_menu_controller.py:10:41
+   |
+ 8 | from six import BytesIO
+ 9 |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   |                                         ^^^^^
+11 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 | from openapi_server.test import BaseTestCase
+   |
+help: Remove unused import: `openapi_server.models.error.Error`
+   |
+9  |
+   - from openapi_server.models.error import Error  # noqa: E501
+10 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_menu_controller.py:10:48
+   |
+ 8 | from six import BytesIO
+ 9 |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   |                                                ^^^^^^^^^^^^
+11 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+12 | from openapi_server.test import BaseTestCase
+   |
+help: Remove unused `noqa` directive
+   |
+9  |
+   - from openapi_server.models.error import Error  # noqa: E501
+10 + from openapi_server.models.error import Error
+11 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |
+
+F401 [*] `openapi_server.models.menu_item.MenuItem` imported but unused
+  --> openapi_server\test\test_menu_controller.py:11:45
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+11 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                             ^^^^^^^^
+12 | from openapi_server.test import BaseTestCase
+13 | from openapi_server.database import models
+   |
+help: Remove unused import: `openapi_server.models.menu_item.MenuItem`
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+11 | from openapi_server.test import BaseTestCase
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E501`)
+  --> openapi_server\test\test_menu_controller.py:11:55
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+11 | from openapi_server.models.menu_item import MenuItem  # noqa: E501
+   |                                                       ^^^^^^^^^^^^
+12 | from openapi_server.test import BaseTestCase
+13 | from openapi_server.database import models
+   |
+help: Remove unused `noqa` directive
+   |
+10 | from openapi_server.models.error import Error  # noqa: E501
+   - from openapi_server.models.menu_item import MenuItem  # noqa: E501
+11 + from openapi_server.models.menu_item import MenuItem
+12 | from openapi_server.test import BaseTestCase
+   |
+
+UP032 [*] Use f-string instead of `format` call
+  --> openapi_server\test\test_menu_controller.py:82:13
+   |
+80 |         }
+81 |         response = self.client.open(
+82 |             "/CFD/1.0.0/menu/{item_id}".format(item_id=0), method="GET", headers=headers
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+83 |         )
+84 |         self.assert200(response, "Response body is : " + response.data.decode("utf-8"))
+   |
+help: Convert to f-string
+   |
+81 |         response = self.client.open(
+   -             "/CFD/1.0.0/menu/{item_id}".format(item_id=0), method="GET", headers=headers
+82 +             f"/CFD/1.0.0/menu/{0}", method="GET", headers=headers
+83 |         )
+   |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> openapi_server\typing_utils.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | import sys
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+UP036 Version block is outdated for minimum Python version
+ --> openapi_server\typing_utils.py:5:4
+  |
+3 | import sys
+4 |
+5 | if sys.version_info < (3, 7):
+  |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+6 |     import typing
+  |
+help: Remove outdated version block
+   |
+4  |
+   - if sys.version_info < (3, 7):
+   -     import typing
+5  + def is_generic(klass):
+6  +     """ Determine whether klass is a generic class """
+7  +     return hasattr(klass, "__origin__")
+8  |
+   -     def is_generic(klass):
+   -         """ Determine whether klass is a generic class """
+   -         return type(klass) == typing.GenericMeta  # pylint: disable=no-member
+9  + def is_dict(klass):
+10 +     """ Determine whether klass is a Dict """
+11 +     return klass.__origin__ == dict
+12 |
+   -     def is_dict(klass):
+   -         """ Determine whether klass is a Dict """
+   -         return klass.__extra__ == dict
+   -
+   -     def is_list(klass):
+   -         """ Determine whether klass is a List """
+   -         return klass.__extra__ == list
+   -
+   -
+   - else:
+   -
+   -     def is_generic(klass):
+   -         """ Determine whether klass is a generic class """
+   -         return hasattr(klass, "__origin__")
+   -
+   -     def is_dict(klass):
+   -         """ Determine whether klass is a Dict """
+   -         return klass.__origin__ == dict
+   -
+   -     def is_list(klass):
+   -         """ Determine whether klass is a List """
+   -         return klass.__origin__ == list
+13 + def is_list(klass):
+14 +     """ Determine whether klass is a List """
+15 +     return klass.__origin__ == list
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> openapi_server\util.py:1:1
+  |
+1 | / import datetime
+2 | |
+3 | | import six
+4 | | import typing
+5 | | from openapi_server import typing_utils
+  | |_______________________________________^
+help: Organize imports
+  |
+1 | import datetime
+2 + import typing
+3 |
+4 | import six
+  - import typing
+5 +
+6 | from openapi_server import typing_utils
+  |
+
+F401 [*] `typing` imported but unused
+ --> openapi_server\util.py:4:8
+  |
+3 | import six
+4 | import typing
+  |        ^^^^^^
+5 | from openapi_server import typing_utils
+  |
+help: Remove unused import: `typing`
+  |
+3 | import six
+  - import typing
+4 | from openapi_server import typing_utils
+  |
+
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> setup.py:1:1
+  |
+1 | # coding: utf-8
+  | ^^^^^^^^^^^^^^^
+2 |
+3 | import sys
+  |
+help: Remove unnecessary coding comment
+  |
+  - # coding: utf-8
+1 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> setup.py:3:1
+  |
+1 |   # coding: utf-8
+2 |
+3 | / import sys
+4 | | from setuptools import setup, find_packages
+  | |___________________________________________^
+5 |
+6 |   NAME = "openapi_server"
+  |
+help: Organize imports
+  |
+3 | import sys
+  - from setuptools import setup, find_packages
+4 |
+5 + from setuptools import find_packages, setup
+6 +
+7 | NAME = "openapi_server"
+  |
+
+F401 [*] `sys` imported but unused
+ --> setup.py:3:8
+  |
+1 | # coding: utf-8
+2 |
+3 | import sys
+  |        ^^^
+4 | from setuptools import setup, find_packages
+  |
+help: Remove unused import: `sys`
+  |
+2 |
+  - import sys
+3 | from setuptools import setup, find_packages
+  |
+
+Found 136 errors.
+[*] 118 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).
+
+--- stderr ---
+
